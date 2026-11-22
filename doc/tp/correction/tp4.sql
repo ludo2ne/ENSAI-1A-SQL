@@ -159,12 +159,23 @@ SELECT t.nom AS tournoi,
  GROUP BY t.nom;
 
 
+-- tournoi cadence rapide avec entre 200 et 500 parties
+SELECT t.nom AS tournoi,
+       COUNT(*) AS nb_parties
+  FROM partie p
+  LEFT JOIN tournoi t USING(id_tournoi)
+  LEFT JOIN cadence c USING(id_cadence)
+ WHERE c.nom = 'rapide'
+ GROUP BY t.nom
+HAVING COUNT(*) >= 200 AND COUNT(*) <= 500;
+
+
 -- Taux de victoire blanches, noires et matchs nuls
 SELECT t.nom AS tournoi,
        COUNT(*) AS nb_parties,
        ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des blancs') / COUNT(*), 2) AS tx_victoire_blancs,
-       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des noirs') / COUNT(*), 2) AS tx_match_nul,
-       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Match nul') / COUNT(*), 2) AS tx_victoire_noirs
+       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des noirs') / COUNT(*), 2) AS tx_victoire_noirs,
+       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Match nul') / COUNT(*), 2) AS tx_match_nul
   FROM echecs.partie p
   JOIN echecs.resultat_partie rp USING(id_resultat)
   LEFT JOIN echecs.tournoi t USING(id_tournoi)
@@ -175,8 +186,8 @@ SELECT t.nom AS tournoi,
 SELECT t.nom AS tournoi,
        COUNT(*) AS nb_parties,
        ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des blancs') / COUNT(*), 2) AS tx_victoire_blancs,
-       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des noirs') / COUNT(*), 2) AS tx_match_nul,
-       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Match nul') / COUNT(*), 2) AS tx_victoire_noirs
+       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des noirs') / COUNT(*), 2) AS tx_victoire_noirs,
+       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Match nul') / COUNT(*), 2) AS tx_match_nul
   FROM echecs.partie p
   JOIN echecs.resultat_partie rp USING(id_resultat)
   LEFT JOIN echecs.tournoi t USING(id_tournoi)
@@ -250,8 +261,8 @@ DELETE FROM echecs.ouverture
 SELECT o.nom AS Ouverture,
        COUNT(*) AS nb_parties,
        ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des blancs') / COUNT(*), 2) AS tx_victoire_blancs,
-       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des noirs') / COUNT(*), 2) AS tx_match_nul,
-       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Match nul') / COUNT(*), 2) AS tx_victoire_noirs
+       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Victoire des noirs') / COUNT(*), 2) AS tx_victoire_noirs,
+       ROUND(1.0 * COUNT(*) FILTER (WHERE rp.description = 'Match nul') / COUNT(*), 2) AS tx_match_nul
   FROM echecs.ouverture o
   JOIN echecs.partie p USING(id_ouverture)
   JOIN echecs.resultat_partie rp USING(id_resultat)
