@@ -25,15 +25,23 @@ Votre mission du jour sera d'aider la nouvellement créée *Fédération França
 
 ### Chargez les données
 
-
 - [ ] Copiez le contenu de ces 2 scripts sql 
   - [création des tables](./data/tp4-create-table.sql){target="_blank"} 
   - [insertion des données](./data/tp4-pop-table.sql){target="_blank"} 
 - [ ] Collez-les dans la fenêtre SQL de CloudBeaver
-- [ ] Exécutez les scripts
-  - Cliquez sur la petite icone sous les triangles oranges qui ressemble à :scroll:
-  - raccourci (ALT + X)
+- [ ] Exécutez un à un les deux scripts
 
+::: {.callout-tip title="Si ça bloque" collapse="true"}
+1. Soyez persévérants. Faites [F5]{.keyboard} pour rafraichir et relancez !
+2. Si vous n'y arrivez toujours pas, connectez-vous à la bdd ci-dessous :
+
+- [ ] Dans CloudBeaver, créez une nouvelle connexion PostgreSQL
+  - host : `postgresql-cnpg-902107-rw.user-ludo2ne`
+  - database : `defaultdb`
+  - username : <*votre id*> (ex : id3100)
+  - password : <*votre id*>
+- [ ] Test, puis Save
+:::
 
 ### Description des tables
 
@@ -145,10 +153,13 @@ Regardons maintenant quelques statistiques sur ces données.
 - [ ] Affichez le nombre de parties jouées par tournoi
   - affichez le nom du tournoi
   - incluez les parties jouées hors tournoi
-- [ ] Pour chaque tournoi, calculez également les taux de victoire des blancs et des noirs, ainsi que celui de matchs nuls
+- [ ] Affichez les tournois en cadence rapide ayant entre 200 et 500 parties inclus
+- [ ] Pour chaque tournoi, calculez également les taux de victoire des blancs et des noirs, ainsi que celui de matchs nuls ⭐⭐⭐
 
 ::: {.callout-tip collapse="true"}
-- Commencez par exemple par calculer le nombre de victoires des blancs
+Par exemple :
+
+- Commencez par exemple par calculer le nombre de victoires des blancs (avec `COUNT(*) FILTER`)
 - Divisez par le bon nombre
 - Pour avoir un float, vous pouvez multiplier par *1.0*
 - Utilisez *ROUND()* pour arrondir à 2 chiffres significatifs
