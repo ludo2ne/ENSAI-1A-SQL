@@ -324,7 +324,6 @@ SELECT
 FROM cols c
 GROUP BY c.table_schema, c.table_name
 ORDER BY c.table_name;
-);
 ```
 :::
 
@@ -392,11 +391,11 @@ Regardons maintenant les stats des joueurs.
 
 ## Afficher les matchs
 
-Dans toute cette partie nous nous interesserons à la saison *2020-2021*.
+> Dans toute cette partie nous nous interesserons à la saison *2020-2021*.
 
-- [ ] Listez les matchs de la saison
-- [ ] Combien y-a-t-il eu de match cette saison
-- [ ] Distinguez saison régulière et Playoffs
+- [ ] Listez les matchs de la saison (entre décembre 2020 et juillet 2021)
+- [ ] Combien y-a-t-il eu de match cette saison ?
+- [ ] Combien y-a-t-il eu de match en saison régulière ? en Playoffs ?
 
 Interessons-nous la saison régulière.
 
@@ -410,8 +409,8 @@ Interessons-nous la saison régulière.
 Passons maintenant aux Playoffs.
 
 - [ ] Listez les matchs de *Utah Jazz*
-- [ ] Pour chacun de leurs matchs, affichez le score, le nom de leurs adversaires et le résultat
-- [ ] Affichez les scores de matchs
+- [ ] Pour chacun de leurs matchs, affichez le score, le nom de leurs adversaires, le résultat et la date
+- [ ] Affichez les scores de série (la première équipe à 4 victoires gagne la série)
 
 Une dernière question pour la route :
 
@@ -475,7 +474,7 @@ Il existe également d'autres performances très rares :
 - **double triple-double** : s'il atteint au moins 20 dans trois de ces statistiques
 - **Five-by-five** : au moins 5 dans les cinq catégories
 
-Vous aussi en avez assez d'entendre toujours les mêmes noms réaliser ce genre de performance : Wemby, Curry, Gilgeous-Alexander, Doncic, Jokic...
+Vous aussi en avez assez d'entendre toujours les mêmes noms réaliser ce genre de performance : Wemby, Curry, Shai, Doncic, Jokic...
 
 L'heure de la revanche a sonné. Mettons aujourd'hui en lumière les vrais champions, ceux qui réalisent des 0 dans ces stats, font des fautes, perdent des balles.
 
@@ -494,7 +493,7 @@ L'heure de la revanche a sonné. Mettons aujourd'hui en lumière les vrais champ
   - Le `CASE WHEN` est votre ami ici
 
 
-Quelques autres titres à décerner (toujours avec au moins 10min de jeu):
+Quelques autres titres à décerner (toujours avec au moins 10 min de jeu):
 
 - [ ] Celui qui a le plus souvent marqué 0 points
 - [ ] Qui est le pire shooter d'un match ?
@@ -502,7 +501,7 @@ Quelques autres titres à décerner (toujours avec au moins 10min de jeu):
 - [ ] Liste des joueurs qui lors d'un match ont eu plus de pertes de balle (turnover) que de points marqués
 - [ ] Top 10 de ceux qui ne terminent pas souvent les matchs (ils sont expulsés après 6 fautes personnelles)
 
-La colonne *plusminuspoints* est la différence entre le nombre de points marqués par l'équipe et le nombre de points encaissés lorsque le joueur est sur le terrain.
+La colonne *plusminuspoints* est la différence entre le nombre de points marqués par l'équipe et le nombre de points encaissés lorsque le joueur est sur le parquet.
 
 Cela donne une idée de l'influence et l'impact du joueur lorsqu'il est sur le terrain.
 
