@@ -879,8 +879,7 @@ Tip
 <span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>    <span class="op">||</span> E<span class="st">'</span><span class="ch">\n</span><span class="st">);</span><span class="ch">\n</span><span class="st">'</span> <span class="kw">AS</span> create_table_script</span>
 <span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> cols c</span>
 <span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> c.table_schema, c.table_name</span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.table_name;</span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.table_name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1048,11 +1047,13 @@ Tip
 </section>
 <section id="afficher-les-matchs" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="afficher-les-matchs"><span class="header-section-number">5</span> Afficher les matchs</h2>
+<blockquote class="blockquote">
 <p>Dans toute cette partie nous nous interesserons à la saison <em>2020-2021</em>.</p>
+</blockquote>
 <ul class="task-list">
-<li><label><input type="checkbox">Listez les matchs de la saison</label></li>
-<li><label><input type="checkbox">Combien y-a-t-il eu de match cette saison</label></li>
-<li><label><input type="checkbox">Distinguez saison régulière et Playoffs</label></li>
+<li><label><input type="checkbox">Listez les matchs de la saison (entre décembre 2020 et juillet 2021)</label></li>
+<li><label><input type="checkbox">Combien y-a-t-il eu de match cette saison ?</label></li>
+<li><label><input type="checkbox">Combien y-a-t-il eu de match en saison régulière ? en Playoffs ?</label></li>
 </ul>
 <p>Interessons-nous la saison régulière.</p>
 <ul class="task-list">
@@ -1070,8 +1071,8 @@ Tip
 <p>Passons maintenant aux Playoffs.</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Listez les matchs de <em>Utah Jazz</em></label></li>
-<li><label><input type="checkbox">Pour chacun de leurs matchs, affichez le score, le nom de leurs adversaires et le résultat</label></li>
-<li><label><input type="checkbox">Affichez les scores de matchs</label></li>
+<li><label><input type="checkbox">Pour chacun de leurs matchs, affichez le score, le nom de leurs adversaires, le résultat et la date</label></li>
+<li><label><input type="checkbox">Affichez les scores de série (la première équipe à 4 victoires gagne la série)</label></li>
 </ul>
 <p>Une dernière question pour la route :</p>
 <ul class="task-list">
@@ -1144,7 +1145,7 @@ Tip
 <li><strong>double triple-double</strong> : s’il atteint au moins 20 dans trois de ces statistiques</li>
 <li><strong>Five-by-five</strong> : au moins 5 dans les cinq catégories</li>
 </ul>
-<p>Vous aussi en avez assez d’entendre toujours les mêmes noms réaliser ce genre de performance : Wemby, Curry, Gilgeous-Alexander, Doncic, Jokic…</p>
+<p>Vous aussi en avez assez d’entendre toujours les mêmes noms réaliser ce genre de performance : Wemby, Curry, Shai, Doncic, Jokic…</p>
 <p>L’heure de la revanche a sonné. Mettons aujourd’hui en lumière les vrais champions, ceux qui réalisent des 0 dans ces stats, font des fautes, perdent des balles.</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Affichez les statistiques par match de chaque joueur</label></li>
@@ -1175,7 +1176,7 @@ Tip
 <li>Le <code>CASE WHEN</code> est votre ami ici</li>
 </ul></li>
 </ul>
-<p>Quelques autres titres à décerner (toujours avec au moins 10min de jeu):</p>
+<p>Quelques autres titres à décerner (toujours avec au moins 10 min de jeu):</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Celui qui a le plus souvent marqué 0 points</label></li>
 <li><label><input type="checkbox">Qui est le pire shooter d’un match ?</label>
@@ -1185,7 +1186,7 @@ Tip
 <li><label><input type="checkbox">Liste des joueurs qui lors d’un match ont eu plus de pertes de balle (turnover) que de points marqués</label></li>
 <li><label><input type="checkbox">Top 10 de ceux qui ne terminent pas souvent les matchs (ils sont expulsés après 6 fautes personnelles)</label></li>
 </ul>
-<p>La colonne <em>plusminuspoints</em> est la différence entre le nombre de points marqués par l’équipe et le nombre de points encaissés lorsque le joueur est sur le terrain.</p>
+<p>La colonne <em>plusminuspoints</em> est la différence entre le nombre de points marqués par l’équipe et le nombre de points encaissés lorsque le joueur est sur le parquet.</p>
 <p>Cela donne une idée de l’influence et l’impact du joueur lorsqu’il est sur le terrain.</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Quel joueur a eu la pire influence sur un seul match</label></li>
